@@ -1,0 +1,5 @@
+Package {
+    name: "death-strike"
+    version: "0.1.0"
+    entry: "death_strike.main"
+}
