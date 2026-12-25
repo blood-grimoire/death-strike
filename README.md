@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Death Strike" width="280"></p>
+
 # Death Strike
 
 **Status:** PROPOSED — named and mapped
