@@ -1,0 +1,27 @@
+name: death-strike
+version: 0.1.0
+status: cast
+purpose: Damage-scaled triage — score every line's damage, mend the lightly wounded, quarantine the mortally wounded by name, pass the clean untouched.
+capabilities:
+  - std.sys.Stdio
+prohibited:
+  - network
+  - filesystem
+  - environment
+  - signing
+  - transaction_submission
+deterministic: true
+inputs:
+  stdin: "the first line is 'strike: threshold=<n>' (default 50); the rest of stdin is the lines under triage"
+outputs:
+  stdout: the surviving lines (clean untouched, mended healed), one QUARANTINE line per quarantined line with its damage, then DEATH lines clean mended quarantined damage_total
+  exit_code: 0, or 2 on a malformed declaration
+limits:
+  input_bytes: 1048576
+  execution_ms: 1000
+verification:
+  unit_tests: { required: true, result: "pass, 3 of 3 — triage by damage; the dead are quarantined and named; control bytes are heavy damage" }
+  negative_tests: { required: true, result: "pass, a blank line (damage 100) is quarantined and named, never silently dropped" }
+  property_tests: { required: true, result: "pass, 60 randomized triages matched the reference exactly at the cast" }
+  independent_implementation: { required: true, result: "pass, an independent Python implementation matched verdicts, mends, quarantines, and damage totals on the 60 randomized triages at the cast" }
+  independent_review: { required: true, result: pending }

@@ -1,0 +1,6 @@
+strike: threshold=50
+clean line
+wounded 
+ok
+
+ok
